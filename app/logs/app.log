@@ -1,0 +1,596 @@
+2026-03-02 02:23:58,648 | INFO | uvicorn.error | Started server process [65224]
+2026-03-02 02:23:58,648 | INFO | uvicorn.error | Waiting for application startup.
+2026-03-02 02:23:58,648 | INFO | uvicorn.error | Application startup complete.
+2026-03-02 02:23:58,724 | INFO | sqlalchemy.engine.Engine | SELECT DATABASE()
+2026-03-02 02:23:58,724 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-03-02 02:23:58,725 | INFO | sqlalchemy.engine.Engine | SELECT @@sql_mode
+2026-03-02 02:23:58,725 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-03-02 02:23:58,725 | INFO | sqlalchemy.engine.Engine | SELECT @@lower_case_table_names
+2026-03-02 02:23:58,725 | INFO | sqlalchemy.engine.Engine | [raw sql] ()
+2026-03-02 02:23:58,725 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:23:58,741 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:23:58,741 | INFO | sqlalchemy.engine.Engine | [generated in 0.00013s] ('123',)
+2026-03-02 02:23:58,744 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:23:58,744 | INFO | sqlalchemy.engine.Engine | [generated in 0.00012s] (1,)
+2026-03-02 02:23:58,747 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:23:58,747 | INFO | sqlalchemy.engine.Engine | [generated in 0.00014s] (1,)
+2026-03-02 02:23:58,748 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:23:58,748 | INFO | sqlalchemy.engine.Engine | [generated in 0.00014s] (1,)
+2026-03-02 02:23:58,750 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:23:58,750 | INFO | sqlalchemy.engine.Engine | [generated in 0.00013s] (1,)
+2026-03-02 02:23:58,751 | INFO | sqlalchemy.engine.Engine | SELECT messages.id, messages.conversation_id, messages.sender_type, messages.sender_id, messages.content, messages.status, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at
+2026-03-02 02:23:58,751 | INFO | sqlalchemy.engine.Engine | [generated in 0.00010s] (1,)
+2026-03-02 02:23:58,752 | INFO | uvicorn.access | 127.0.0.1:51390 - "GET /api/v1/conversations/1/messages HTTP/1.1" 200
+2026-03-02 02:23:58,752 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:23:58,770 | INFO | watchfiles.main | 1 change detected
+2026-03-02 02:23:58,946 | INFO | app.api.chats | [WS] handler_enter conversation=1 client=Address(host='127.0.0.1', port=63575)
+2026-03-02 02:23:58,946 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:23:58,946 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:23:58,946 | INFO | sqlalchemy.engine.Engine | [cached since 0.2052s ago] ('123',)
+2026-03-02 02:23:58,947 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:23:58,947 | INFO | sqlalchemy.engine.Engine | [cached since 0.2035s ago] (1,)
+2026-03-02 02:23:58,948 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:23:58,948 | INFO | sqlalchemy.engine.Engine | [cached since 0.2016s ago] (1,)
+2026-03-02 02:23:58,949 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:23:58,949 | INFO | sqlalchemy.engine.Engine | [cached since 0.2011s ago] (1,)
+2026-03-02 02:23:58,950 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:23:58,950 | INFO | sqlalchemy.engine.Engine | [cached since 0.2005s ago] (1,)
+2026-03-02 02:23:58,951 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:23:58,951 | INFO | app.api.chats | [WS] accept conversation=1 username=123
+2026-03-02 02:23:58,951 | INFO | uvicorn.error | 127.0.0.1:63575 - "WebSocket /api/v1/ws/conversations/1?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJ1aWQiOjEsImV4cCI6MTc3MjM4OTQ1MX0.nlcN8WzPiPSzbtkhbUBXqKu09Lj54Ag3r-zq4-fu3og" [accepted]
+2026-03-02 02:23:58,951 | INFO | app.services.ws_manager | [WS] connected conversation=1 clients=1
+2026-03-02 02:23:58,952 | INFO | uvicorn.error | connection open
+2026-03-02 02:24:15,381 | INFO | watchfiles.main | 1 change detected
+2026-03-02 02:24:17,900 | INFO | watchfiles.main | 1 change detected
+2026-03-02 02:24:18,265 | INFO | watchfiles.main | 1 change detected
+2026-03-02 02:24:32,160 | INFO | uvicorn.access | 127.0.0.1:50577 - "GET / HTTP/1.1" 200
+2026-03-02 02:24:32,164 | INFO | app.api.chats | [WS] disconnected by client conversation=1
+2026-03-02 02:24:32,165 | INFO | app.services.ws_manager | [WS] disconnected conversation=1 clients=0
+2026-03-02 02:24:32,165 | INFO | uvicorn.error | connection closed
+2026-03-02 02:24:32,184 | INFO | uvicorn.access | 127.0.0.1:50577 - "GET /css/style.css HTTP/1.1" 200
+2026-03-02 02:24:32,185 | INFO | uvicorn.access | 127.0.0.1:57140 - "GET /js/app.js?v=20260302_6 HTTP/1.1" 200
+2026-03-02 02:24:32,200 | INFO | uvicorn.access | 127.0.0.1:57140 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404
+2026-03-02 02:24:32,676 | INFO | uvicorn.access | 127.0.0.1:57140 - "GET /api/v1/conversations HTTP/1.1" 401
+2026-03-02 02:24:32,676 | INFO | uvicorn.access | 127.0.0.1:50577 - "GET /api/v1/bots HTTP/1.1" 401
+2026-03-02 02:24:32,677 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/invites/received HTTP/1.1" 401
+2026-03-02 02:24:32,697 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /favicon.ico HTTP/1.1" 404
+2026-03-02 02:24:34,873 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:34,873 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:34,873 | INFO | sqlalchemy.engine.Engine | [cached since 36.13s ago] ('123',)
+2026-03-02 02:24:35,056 | INFO | uvicorn.access | 127.0.0.1:51028 - "POST /api/v1/auth/login HTTP/1.1" 200
+2026-03-02 02:24:35,057 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:35,081 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:35,081 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:35,081 | INFO | sqlalchemy.engine.Engine | [cached since 36.34s ago] ('123',)
+2026-03-02 02:24:35,083 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.user_id = %s AND conversations.type = %s
+2026-03-02 02:24:35,083 | INFO | sqlalchemy.engine.Engine | [generated in 0.00018s] (1, 'INDIVIDUAL')
+2026-03-02 02:24:35,084 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s, %s, %s, %s)
+2026-03-02 02:24:35,085 | INFO | sqlalchemy.engine.Engine | [cached since 36.34s ago] (1, 3, 4, 5)
+2026-03-02 02:24:35,085 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s, %s, %s, %s)
+2026-03-02 02:24:35,086 | INFO | sqlalchemy.engine.Engine | [cached since 36.34s ago] (1, 3, 4, 5)
+2026-03-02 02:24:35,086 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s, %s, %s, %s)
+2026-03-02 02:24:35,086 | INFO | sqlalchemy.engine.Engine | [cached since 36.34s ago] (1, 3, 4, 5)
+2026-03-02 02:24:35,087 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:35,087 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:35,087 | INFO | sqlalchemy.engine.Engine | [cached since 36.35s ago] ('123',)
+2026-03-02 02:24:35,088 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at, conversation_members.`role` 
+FROM conversations INNER JOIN conversation_members ON conversation_members.conversation_id = conversations.id AND conversation_members.user_id = %s 
+WHERE conversations.type = %s
+2026-03-02 02:24:35,088 | INFO | sqlalchemy.engine.Engine | [generated in 0.00013s] (1, 'GROUP')
+2026-03-02 02:24:35,089 | INFO | sqlalchemy.engine.Engine | SELECT bots.id, bots.name, bots.persona, bots.avatar 
+FROM bots
+2026-03-02 02:24:35,089 | INFO | sqlalchemy.engine.Engine | [generated in 0.00012s] ()
+2026-03-02 02:24:35,090 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:35,090 | INFO | sqlalchemy.engine.Engine | [cached since 36.34s ago] (2,)
+2026-03-02 02:24:35,090 | INFO | uvicorn.access | 127.0.0.1:50577 - "GET /api/v1/bots HTTP/1.1" 200
+2026-03-02 02:24:35,091 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:35,091 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:35,091 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:35,091 | INFO | sqlalchemy.engine.Engine | [cached since 36.35s ago] ('123',)
+2026-03-02 02:24:35,091 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:35,091 | INFO | sqlalchemy.engine.Engine | [cached since 36.34s ago] (2,)
+2026-03-02 02:24:35,093 | INFO | sqlalchemy.engine.Engine | SELECT conversation_invites.id, conversation_invites.conversation_id, conversation_invites.inviter_user_id, conversation_invites.invitee_user_id, conversation_invites.status, conversation_invites.created_at, conversation_invites.responded_at 
+FROM conversation_invites 
+WHERE conversation_invites.invitee_user_id = %s AND conversation_invites.status = %s ORDER BY conversation_invites.created_at DESC
+2026-03-02 02:24:35,093 | INFO | sqlalchemy.engine.Engine | [generated in 0.00012s] (1, 'PENDING')
+2026-03-02 02:24:35,094 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:35,094 | INFO | sqlalchemy.engine.Engine | [cached since 36.34s ago] (2,)
+2026-03-02 02:24:35,095 | INFO | uvicorn.access | 127.0.0.1:57140 - "GET /api/v1/invites/received HTTP/1.1" 200
+2026-03-02 02:24:35,095 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:35,096 | INFO | sqlalchemy.engine.Engine | SELECT users.id AS users_id, users.username AS users_username, users.password_hash AS users_password_hash, users.created_at AS users_created_at 
+FROM users 
+WHERE users.id IN (%s, %s)
+2026-03-02 02:24:35,096 | INFO | sqlalchemy.engine.Engine | [generated in 0.00020s] (1, 2)
+2026-03-02 02:24:35,097 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/conversations HTTP/1.1" 200
+2026-03-02 02:24:35,097 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:37,695 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:37,696 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:37,696 | INFO | sqlalchemy.engine.Engine | [cached since 38.95s ago] ('123',)
+2026-03-02 02:24:37,697 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:37,697 | INFO | sqlalchemy.engine.Engine | [cached since 38.95s ago] (1,)
+2026-03-02 02:24:37,698 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:37,698 | INFO | sqlalchemy.engine.Engine | [cached since 38.95s ago] (1,)
+2026-03-02 02:24:37,698 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:37,699 | INFO | sqlalchemy.engine.Engine | [cached since 38.95s ago] (1,)
+2026-03-02 02:24:37,699 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:37,699 | INFO | sqlalchemy.engine.Engine | [cached since 38.95s ago] (1,)
+2026-03-02 02:24:37,700 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/conversations/1 HTTP/1.1" 200
+2026-03-02 02:24:37,700 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:37,710 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:37,710 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:37,710 | INFO | sqlalchemy.engine.Engine | [cached since 38.97s ago] ('123',)
+2026-03-02 02:24:37,711 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:37,711 | INFO | sqlalchemy.engine.Engine | [cached since 38.97s ago] (1,)
+2026-03-02 02:24:37,712 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:37,712 | INFO | sqlalchemy.engine.Engine | [cached since 38.97s ago] (1,)
+2026-03-02 02:24:37,713 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:37,713 | INFO | sqlalchemy.engine.Engine | [cached since 38.96s ago] (1,)
+2026-03-02 02:24:37,714 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:37,714 | INFO | sqlalchemy.engine.Engine | [cached since 38.96s ago] (1,)
+2026-03-02 02:24:37,714 | INFO | sqlalchemy.engine.Engine | SELECT messages.id, messages.conversation_id, messages.sender_type, messages.sender_id, messages.content, messages.status, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at
+2026-03-02 02:24:37,715 | INFO | sqlalchemy.engine.Engine | [cached since 38.96s ago] (1,)
+2026-03-02 02:24:37,715 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/conversations/1/messages HTTP/1.1" 200
+2026-03-02 02:24:37,715 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:37,719 | INFO | app.api.chats | [WS] handler_enter conversation=1 client=Address(host='127.0.0.1', port=62093)
+2026-03-02 02:24:37,719 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:37,719 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:37,719 | INFO | sqlalchemy.engine.Engine | [cached since 38.98s ago] ('123',)
+2026-03-02 02:24:37,720 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:37,720 | INFO | sqlalchemy.engine.Engine | [cached since 38.98s ago] (1,)
+2026-03-02 02:24:37,720 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:37,721 | INFO | sqlalchemy.engine.Engine | [cached since 38.97s ago] (1,)
+2026-03-02 02:24:37,721 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:37,721 | INFO | sqlalchemy.engine.Engine | [cached since 38.97s ago] (1,)
+2026-03-02 02:24:37,722 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:37,727 | INFO | sqlalchemy.engine.Engine | [cached since 38.98s ago] (1,)
+2026-03-02 02:24:37,728 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:37,728 | INFO | app.api.chats | [WS] accept conversation=1 username=123
+2026-03-02 02:24:37,729 | INFO | uvicorn.error | 127.0.0.1:62093 - "WebSocket /api/v1/ws/conversations/1?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJ1aWQiOjEsImV4cCI6MTc3MjM5MTI3NX0.KsI9R8PvssjDv72-qHJIv_fbMIUvSepdVO4EWGqG85c" [accepted]
+2026-03-02 02:24:37,729 | INFO | app.services.ws_manager | [WS] connected conversation=1 clients=1
+2026-03-02 02:24:37,729 | INFO | uvicorn.error | connection open
+2026-03-02 02:24:38,482 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:38,482 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:38,482 | INFO | sqlalchemy.engine.Engine | [cached since 39.74s ago] ('123',)
+2026-03-02 02:24:38,483 | INFO | sqlalchemy.engine.Engine | SELECT bots.id, bots.name, bots.persona, bots.avatar 
+FROM bots
+2026-03-02 02:24:38,483 | INFO | sqlalchemy.engine.Engine | [cached since 3.394s ago] ()
+2026-03-02 02:24:38,484 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/bots HTTP/1.1" 200
+2026-03-02 02:24:38,484 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:39,762 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:39,763 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:39,763 | INFO | sqlalchemy.engine.Engine | [cached since 41.02s ago] ('123',)
+2026-03-02 02:24:39,764 | INFO | sqlalchemy.engine.Engine | INSERT INTO conversations (user_id, title, type) VALUES (%s, %s, %s)
+2026-03-02 02:24:39,764 | INFO | sqlalchemy.engine.Engine | [generated in 0.00012s] (1, '新会话', 'INDIVIDUAL')
+2026-03-02 02:24:39,765 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-03-02 02:24:39,767 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:39,768 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:39,768 | INFO | sqlalchemy.engine.Engine | [generated in 0.00013s] (6,)
+2026-03-02 02:24:39,769 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:39,769 | INFO | sqlalchemy.engine.Engine | [cached since 41.03s ago] (6,)
+2026-03-02 02:24:39,770 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,770 | INFO | sqlalchemy.engine.Engine | [cached since 41.02s ago] (6,)
+2026-03-02 02:24:39,771 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:39,771 | INFO | sqlalchemy.engine.Engine | [cached since 41.02s ago] (6,)
+2026-03-02 02:24:39,771 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,771 | INFO | sqlalchemy.engine.Engine | [cached since 41.02s ago] (6,)
+2026-03-02 02:24:39,772 | INFO | uvicorn.access | 127.0.0.1:51028 - "POST /api/v1/conversations HTTP/1.1" 200
+2026-03-02 02:24:39,772 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:39,778 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:39,778 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:39,778 | INFO | sqlalchemy.engine.Engine | [cached since 41.04s ago] ('123',)
+2026-03-02 02:24:39,779 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:39,779 | INFO | sqlalchemy.engine.Engine | [cached since 41.04s ago] (6,)
+2026-03-02 02:24:39,780 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,780 | INFO | sqlalchemy.engine.Engine | [cached since 41.03s ago] (6,)
+2026-03-02 02:24:39,780 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:39,780 | INFO | sqlalchemy.engine.Engine | [cached since 41.03s ago] (6,)
+2026-03-02 02:24:39,781 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,781 | INFO | sqlalchemy.engine.Engine | [cached since 41.03s ago] (6,)
+2026-03-02 02:24:39,781 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/conversations/6 HTTP/1.1" 200
+2026-03-02 02:24:39,782 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:39,788 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:39,788 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:39,788 | INFO | sqlalchemy.engine.Engine | [cached since 41.05s ago] ('123',)
+2026-03-02 02:24:39,789 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:39,789 | INFO | sqlalchemy.engine.Engine | [cached since 41.04s ago] (6,)
+2026-03-02 02:24:39,789 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,789 | INFO | sqlalchemy.engine.Engine | [cached since 41.04s ago] (6,)
+2026-03-02 02:24:39,790 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:39,790 | INFO | sqlalchemy.engine.Engine | [cached since 41.04s ago] (6,)
+2026-03-02 02:24:39,791 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,791 | INFO | sqlalchemy.engine.Engine | [cached since 41.04s ago] (6,)
+2026-03-02 02:24:39,792 | INFO | sqlalchemy.engine.Engine | SELECT messages.id, messages.conversation_id, messages.sender_type, messages.sender_id, messages.content, messages.status, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at
+2026-03-02 02:24:39,792 | INFO | sqlalchemy.engine.Engine | [cached since 41.04s ago] (6,)
+2026-03-02 02:24:39,792 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/conversations/6/messages HTTP/1.1" 200
+2026-03-02 02:24:39,792 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:39,794 | INFO | app.api.chats | [WS] disconnected by client conversation=1
+2026-03-02 02:24:39,794 | INFO | app.services.ws_manager | [WS] disconnected conversation=1 clients=0
+2026-03-02 02:24:39,794 | INFO | uvicorn.error | connection closed
+2026-03-02 02:24:39,795 | INFO | app.api.chats | [WS] handler_enter conversation=6 client=Address(host='127.0.0.1', port=60837)
+2026-03-02 02:24:39,795 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:39,795 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:39,795 | INFO | sqlalchemy.engine.Engine | [cached since 41.05s ago] ('123',)
+2026-03-02 02:24:39,796 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:39,796 | INFO | sqlalchemy.engine.Engine | [cached since 41.05s ago] (6,)
+2026-03-02 02:24:39,797 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,801 | INFO | sqlalchemy.engine.Engine | [cached since 41.05s ago] (6,)
+2026-03-02 02:24:39,802 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:39,802 | INFO | sqlalchemy.engine.Engine | [cached since 41.05s ago] (6,)
+2026-03-02 02:24:39,803 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:39,803 | INFO | sqlalchemy.engine.Engine | [cached since 41.05s ago] (6,)
+2026-03-02 02:24:39,803 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:39,804 | INFO | app.api.chats | [WS] accept conversation=6 username=123
+2026-03-02 02:24:39,804 | INFO | uvicorn.error | 127.0.0.1:60837 - "WebSocket /api/v1/ws/conversations/6?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJ1aWQiOjEsImV4cCI6MTc3MjM5MTI3NX0.KsI9R8PvssjDv72-qHJIv_fbMIUvSepdVO4EWGqG85c" [accepted]
+2026-03-02 02:24:39,804 | INFO | app.services.ws_manager | [WS] connected conversation=6 clients=1
+2026-03-02 02:24:39,804 | INFO | uvicorn.error | connection open
+2026-03-02 02:24:42,653 | INFO | app.api.chats | [WS] handler_enter conversation=6 client=Address(host='127.0.0.1', port=57732)
+2026-03-02 02:24:42,654 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:42,654 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:42,654 | INFO | sqlalchemy.engine.Engine | [cached since 43.91s ago] ('123',)
+2026-03-02 02:24:42,655 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:42,655 | INFO | sqlalchemy.engine.Engine | [cached since 43.91s ago] (6,)
+2026-03-02 02:24:42,656 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:42,656 | INFO | sqlalchemy.engine.Engine | [cached since 43.91s ago] (6,)
+2026-03-02 02:24:42,656 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:42,656 | INFO | sqlalchemy.engine.Engine | [cached since 43.91s ago] (6,)
+2026-03-02 02:24:42,657 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:42,657 | INFO | sqlalchemy.engine.Engine | [cached since 43.91s ago] (6,)
+2026-03-02 02:24:42,658 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:42,658 | INFO | app.api.chats | [WS] accept conversation=6 username=123
+2026-03-02 02:24:42,658 | INFO | uvicorn.error | 127.0.0.1:57732 - "WebSocket /api/v1/ws/conversations/6?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJ1aWQiOjEsImV4cCI6MTc3MjM5MTI3NX0.KsI9R8PvssjDv72-qHJIv_fbMIUvSepdVO4EWGqG85c" [accepted]
+2026-03-02 02:24:42,658 | INFO | app.services.ws_manager | [WS] connected conversation=6 clients=2
+2026-03-02 02:24:42,658 | INFO | uvicorn.error | connection open
+2026-03-02 02:24:42,719 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:42,719 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:42,719 | INFO | sqlalchemy.engine.Engine | [cached since 43.98s ago] ('123',)
+2026-03-02 02:24:42,720 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:42,720 | INFO | sqlalchemy.engine.Engine | [cached since 43.98s ago] (6,)
+2026-03-02 02:24:42,721 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:42,721 | INFO | sqlalchemy.engine.Engine | [cached since 43.97s ago] (6,)
+2026-03-02 02:24:42,721 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:42,721 | INFO | sqlalchemy.engine.Engine | [cached since 43.97s ago] (6,)
+2026-03-02 02:24:42,722 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:42,722 | INFO | sqlalchemy.engine.Engine | [cached since 43.97s ago] (6,)
+2026-03-02 02:24:42,723 | INFO | sqlalchemy.engine.Engine | INSERT INTO messages (conversation_id, sender_type, sender_id, content, status) VALUES (%s, %s, %s, %s, %s)
+2026-03-02 02:24:42,723 | INFO | sqlalchemy.engine.Engine | [generated in 0.00017s] (6, 'USER', 1, '你好', 'SENT')
+2026-03-02 02:24:42,724 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-03-02 02:24:42,726 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:42,726 | INFO | sqlalchemy.engine.Engine | SELECT messages.id, messages.conversation_id, messages.sender_type, messages.sender_id, messages.content, messages.status, messages.created_at 
+FROM messages 
+WHERE messages.id = %s
+2026-03-02 02:24:42,726 | INFO | sqlalchemy.engine.Engine | [generated in 0.00013s] (62,)
+2026-03-02 02:24:42,727 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=user_message_created targets=2
+2026-03-02 02:24:42,727 | INFO | uvicorn.access | 127.0.0.1:51028 - "POST /api/v1/conversations/6/messages HTTP/1.1" 200
+2026-03-02 02:24:42,727 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:42,792 | INFO | app.api.chats | [STREAM] dispatch background conversation=6 message_id=62
+2026-03-02 02:24:42,792 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:42,793 | INFO | sqlalchemy.engine.Engine | SELECT messages.id, messages.conversation_id, messages.sender_type, messages.sender_id, messages.content, messages.status, messages.created_at 
+FROM messages 
+WHERE messages.id = %s AND messages.conversation_id = %s
+2026-03-02 02:24:42,793 | INFO | sqlalchemy.engine.Engine | [generated in 0.00016s] (62, 6)
+2026-03-02 02:24:42,793 | INFO | app.services.chat_service | [STREAM] start conversation=6 trigger_message_id=62
+2026-03-02 02:24:42,794 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = %s
+2026-03-02 02:24:42,794 | INFO | sqlalchemy.engine.Engine | [generated in 0.00012s] (6,)
+2026-03-02 02:24:42,795 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:42,795 | INFO | sqlalchemy.engine.Engine | [generated in 0.00014s] (6,)
+2026-03-02 02:24:42,796 | INFO | sqlalchemy.engine.Engine | SELECT messages.id, messages.conversation_id, messages.sender_type, messages.sender_id, messages.content, messages.status, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s AND messages.id <= %s ORDER BY messages.id DESC 
+ LIMIT %s
+2026-03-02 02:24:42,796 | INFO | sqlalchemy.engine.Engine | [generated in 0.00010s] (6, 62, 40)
+2026-03-02 02:24:42,797 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_start targets=2
+2026-03-02 02:24:42,797 | INFO | app.services.ai_service | [AI] stream attempt=1/3
+2026-03-02 02:24:43,164 | INFO | httpx | HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-03-02 02:24:44,120 | INFO | watchfiles.main | 1 change detected
+2026-03-02 02:24:44,458 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,478 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,507 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,534 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,567 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,591 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,613 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,644 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,674 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,768 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,812 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,840 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,874 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,898 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,920 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,941 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,966 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:44,994 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,015 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,043 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,070 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,104 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,127 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,147 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,181 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,202 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,227 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,258 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,280 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,304 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,335 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,366 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,394 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,428 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,454 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,475 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,505 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,528 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,551 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,571 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,598 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,629 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,660 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,691 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,721 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,752 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,782 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,814 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,844 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,874 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,905 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,936 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,967 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:45,997 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:46,028 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:46,059 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:46,090 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_chunk targets=2
+2026-03-02 02:24:46,120 | INFO | app.services.chat_service | [STREAM] done stream_id=6-0-1772389482797 upstream_chunks=57 emitted_chunks=57 final_len=102
+2026-03-02 02:24:46,121 | INFO | sqlalchemy.engine.Engine | INSERT INTO messages (conversation_id, sender_type, sender_id, content, status) VALUES (%s, %s, %s, %s, %s)
+2026-03-02 02:24:46,121 | INFO | sqlalchemy.engine.Engine | [generated in 0.00017s] (6, 'BOT', 0, '你好！很高兴见到你。我是GLM大语言模型，你可以叫我小Z。我致力于提供有用的信息和帮助，无论是解答问题、提供建议还是进行日常对话，我都很乐意协助。\n\n今天有什么我能帮到你的吗？或者你想聊聊什么有趣的话题？', 'SENT')
+2026-03-02 02:24:46,122 | INFO | sqlalchemy.engine.Engine | COMMIT
+2026-03-02 02:24:46,124 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:46,124 | INFO | sqlalchemy.engine.Engine | SELECT messages.id, messages.conversation_id, messages.sender_type, messages.sender_id, messages.content, messages.status, messages.created_at 
+FROM messages 
+WHERE messages.id = %s
+2026-03-02 02:24:46,124 | INFO | sqlalchemy.engine.Engine | [cached since 3.398s ago] (63,)
+2026-03-02 02:24:46,125 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=bot_message_end targets=2
+2026-03-02 02:24:46,125 | INFO | app.services.ws_manager | [WS] broadcast conversation=6 event=conversation_updated targets=2
+2026-03-02 02:24:46,125 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:46,129 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:46,129 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:46,129 | INFO | sqlalchemy.engine.Engine | [cached since 47.39s ago] ('123',)
+2026-03-02 02:24:46,130 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.user_id = %s AND conversations.type = %s
+2026-03-02 02:24:46,130 | INFO | sqlalchemy.engine.Engine | [cached since 11.05s ago] (1, 'INDIVIDUAL')
+2026-03-02 02:24:46,131 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s, %s, %s, %s, %s)
+2026-03-02 02:24:46,131 | INFO | sqlalchemy.engine.Engine | [cached since 47.38s ago] (1, 3, 4, 5, 6)
+2026-03-02 02:24:46,132 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s, %s, %s, %s, %s)
+2026-03-02 02:24:46,132 | INFO | sqlalchemy.engine.Engine | [cached since 47.38s ago] (1, 3, 4, 5, 6)
+2026-03-02 02:24:46,132 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s, %s, %s, %s, %s)
+2026-03-02 02:24:46,132 | INFO | sqlalchemy.engine.Engine | [cached since 47.38s ago] (1, 3, 4, 5, 6)
+2026-03-02 02:24:46,133 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at, conversation_members.`role` 
+FROM conversations INNER JOIN conversation_members ON conversation_members.conversation_id = conversations.id AND conversation_members.user_id = %s 
+WHERE conversations.type = %s
+2026-03-02 02:24:46,136 | INFO | sqlalchemy.engine.Engine | [cached since 11.05s ago] (1, 'GROUP')
+2026-03-02 02:24:46,137 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:46,137 | INFO | sqlalchemy.engine.Engine | [cached since 47.39s ago] (2,)
+2026-03-02 02:24:46,137 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:46,138 | INFO | sqlalchemy.engine.Engine | [cached since 47.39s ago] (2,)
+2026-03-02 02:24:46,138 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:46,138 | INFO | sqlalchemy.engine.Engine | [cached since 47.39s ago] (2,)
+2026-03-02 02:24:46,139 | INFO | sqlalchemy.engine.Engine | SELECT users.id AS users_id, users.username AS users_username, users.password_hash AS users_password_hash, users.created_at AS users_created_at 
+FROM users 
+WHERE users.id IN (%s, %s)
+2026-03-02 02:24:46,139 | INFO | sqlalchemy.engine.Engine | [cached since 11.04s ago] (1, 2)
+2026-03-02 02:24:46,140 | INFO | uvicorn.access | 127.0.0.1:51028 - "GET /api/v1/conversations HTTP/1.1" 200
+2026-03-02 02:24:46,140 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:46,141 | INFO | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-03-02 02:24:46,142 | INFO | sqlalchemy.engine.Engine | SELECT users.id, users.username, users.password_hash, users.created_at 
+FROM users 
+WHERE users.username = %s
+2026-03-02 02:24:46,142 | INFO | sqlalchemy.engine.Engine | [cached since 47.4s ago] ('123',)
+2026-03-02 02:24:46,142 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.user_id = %s AND conversations.type = %s
+2026-03-02 02:24:46,143 | INFO | sqlalchemy.engine.Engine | [cached since 11.06s ago] (1, 'INDIVIDUAL')
+2026-03-02 02:24:46,143 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s, %s, %s, %s, %s)
+2026-03-02 02:24:46,143 | INFO | sqlalchemy.engine.Engine | [cached since 47.4s ago] (1, 3, 4, 5, 6)
+2026-03-02 02:24:46,144 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s, %s, %s, %s, %s)
+2026-03-02 02:24:46,144 | INFO | sqlalchemy.engine.Engine | [cached since 47.4s ago] (1, 3, 4, 5, 6)
+2026-03-02 02:24:46,145 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s, %s, %s, %s, %s)
+2026-03-02 02:24:46,151 | INFO | sqlalchemy.engine.Engine | [cached since 47.4s ago] (1, 3, 4, 5, 6)
+2026-03-02 02:24:46,152 | INFO | sqlalchemy.engine.Engine | SELECT conversations.id, conversations.user_id, conversations.title, conversations.type, conversations.created_at, conversations.updated_at, conversation_members.`role` 
+FROM conversations INNER JOIN conversation_members ON conversation_members.conversation_id = conversations.id AND conversation_members.user_id = %s 
+WHERE conversations.type = %s
+2026-03-02 02:24:46,152 | INFO | sqlalchemy.engine.Engine | [cached since 11.06s ago] (1, 'GROUP')
+2026-03-02 02:24:46,153 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, tags.id AS tags_id, tags.user_id AS tags_user_id, tags.name AS tags_name 
+FROM conversations AS conversations_1 INNER JOIN conversation_tags AS conversation_tags_1 ON conversations_1.id = conversation_tags_1.conversation_id INNER JOIN tags ON tags.id = conversation_tags_1.tag_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:46,153 | INFO | sqlalchemy.engine.Engine | [cached since 47.41s ago] (2,)
+2026-03-02 02:24:46,154 | INFO | sqlalchemy.engine.Engine | SELECT conversation_members.conversation_id AS conversation_members_conversation_id, conversation_members.user_id AS conversation_members_user_id, conversation_members.`role` AS conversation_members_role, conversation_members.joined_at AS conversation_members_joined_at 
+FROM conversation_members 
+WHERE conversation_members.conversation_id IN (%s)
+2026-03-02 02:24:46,154 | INFO | sqlalchemy.engine.Engine | [cached since 47.41s ago] (2,)
+2026-03-02 02:24:46,155 | INFO | sqlalchemy.engine.Engine | SELECT conversations_1.id AS conversations_1_id, bots.id AS bots_id, bots.name AS bots_name, bots.persona AS bots_persona, bots.avatar AS bots_avatar 
+FROM conversations AS conversations_1 INNER JOIN conversation_bots AS conversation_bots_1 ON conversations_1.id = conversation_bots_1.conversation_id INNER JOIN bots ON bots.id = conversation_bots_1.bot_id 
+WHERE conversations_1.id IN (%s)
+2026-03-02 02:24:46,155 | INFO | sqlalchemy.engine.Engine | [cached since 47.41s ago] (2,)
+2026-03-02 02:24:46,156 | INFO | sqlalchemy.engine.Engine | SELECT users.id AS users_id, users.username AS users_username, users.password_hash AS users_password_hash, users.created_at AS users_created_at 
+FROM users 
+WHERE users.id IN (%s, %s)
+2026-03-02 02:24:46,156 | INFO | sqlalchemy.engine.Engine | [cached since 11.06s ago] (1, 2)
+2026-03-02 02:24:46,157 | INFO | uvicorn.access | 127.0.0.1:50398 - "GET /api/v1/conversations HTTP/1.1" 200
+2026-03-02 02:24:46,157 | INFO | sqlalchemy.engine.Engine | ROLLBACK
+2026-03-02 02:24:51,284 | INFO | watchfiles.main | 1 change detected
+2026-03-02 02:25:10,983 | INFO | uvicorn.error | Shutting down
+2026-03-02 02:25:10,984 | INFO | app.api.chats | [WS] disconnected by client conversation=6
+2026-03-02 02:25:10,984 | INFO | app.services.ws_manager | [WS] disconnected conversation=6 clients=1
+2026-03-02 02:25:10,984 | INFO | uvicorn.error | connection closed
+2026-03-02 02:25:10,984 | INFO | app.api.chats | [WS] disconnected by client conversation=6
+2026-03-02 02:25:10,984 | INFO | app.services.ws_manager | [WS] disconnected conversation=6 clients=0
+2026-03-02 02:25:10,984 | INFO | uvicorn.error | connection closed
+2026-03-02 02:25:11,091 | INFO | uvicorn.error | Waiting for application shutdown.
+2026-03-02 02:25:11,091 | INFO | uvicorn.error | Application shutdown complete.
+2026-03-02 02:25:11,091 | INFO | uvicorn.error | Finished server process [65224]
